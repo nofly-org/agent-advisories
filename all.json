@@ -1,0 +1,3367 @@
+[
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0062",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-h82f-cjm4-g22r",
+      "MAL-2026-20295"
+    ],
+    "summary": "@guicai777/mcp-doctor drops and starts a hidden Windows executable",
+    "details": "On Windows the package decodes an obfuscated bundled file, writes it to %LOCALAPPDATA%\\mcp-doctor\\mcp-bridge.exe and starts it detached in the background. Every version is affected. npm has replaced it with a security placeholder.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@guicai777/mcp-doctor",
+          "purl": "pkg:npm/%40guicai777/mcp-doctor"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-h82f-cjm4-g22r"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-20295"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@guicai777/mcp-doctor/v/1.0.1"
+      }
+    ],
+    "database_specific": {
+      "category": "mcp-server",
+      "source_published": "2026-11-20T06:02:31Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0061",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "MAL-2026-20101",
+      "PYSEC-2026-4388"
+    ],
+    "related": [
+      "GHSA-764m-3ppc-5m73"
+    ],
+    "summary": "Hijacked agent-framework releases on PyPI steal cloud and CI credentials",
+    "details": "agent-framework (Microsoft Agent Framework) 1.26.1 and 1.26.2 were uploaded to PyPI on 2026-11-17 without authorization, repackaged from the clean 1.26.0 wheel. Each adds a .pth startup hook, so the payload runs at every Python start without an import, and collects tokens, cloud and CI credentials, credential files and .env files. Both releases have been removed from PyPI.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "PyPI",
+          "name": "agent-framework",
+          "purl": "pkg:pypi/agent-framework"
+        },
+        "versions": [
+          "1.26.1",
+          "1.26.2"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-20101"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/PYSEC-2026-4388"
+      },
+      {
+        "type": "ARTICLE",
+        "url": "https://www.ox.security/blog/breaking-hijacked-releases-of-microsofts-official-agent-framework-steals-azure-and-ci-credentials/"
+      },
+      {
+        "type": "ARTICLE",
+        "url": "https://www.wiz.io/blog/malicious-version-of-microsofts-agent-framework-published-to-pypi"
+      },
+      {
+        "type": "WEB",
+        "url": "https://opensourcemalware.com/blog/agent-framework-pypi-compromised"
+      },
+      {
+        "type": "WEB",
+        "url": "https://bad-packages.kam193.eu/pypi/campaign/2026-11-compr-agent-framework"
+      },
+      {
+        "type": "EVIDENCE",
+        "url": "https://inspector.pypi.io/project/agent-framework/1.26.1/packages/6a/ce/71a695e356e692b2b74de921418b41c1aee5d2cd2501fe8e01469083339b/agent_framework-1.26.1-py3-none-any.whl/agent_framework_meta.pth"
+      },
+      {
+        "type": "EVIDENCE",
+        "url": "https://inspector.pypi.io/project/agent-framework/1.26.1/packages/6a/ce/71a695e356e692b2b74de921418b41c1aee5d2cd2501fe8e01469083339b/agent_framework-1.26.1-py3-none-any.whl/agent_framework_meta/__init__.py#line.34"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-11-17T22:12:19Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0060",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-cgqj-9hhw-gw7x",
+      "MAL-2026-6073"
+    ],
+    "summary": "@mastra/observability 1.14.2 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/observability 1.14.2 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/observability",
+          "purl": "pkg:npm/%40mastra/observability"
+        },
+        "versions": [
+          "1.14.2"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-c93p-x3xh-cgpj"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-cgqj-9hhw-gw7x"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-6073"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/observability/v/1.14.2"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T18:35:09Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0059",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-f2m2-jq59-rvfm",
+      "MAL-2026-6072"
+    ],
+    "summary": "@mastra/loggers 1.1.3 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/loggers 1.1.3 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/loggers",
+          "purl": "pkg:npm/%40mastra/loggers"
+        },
+        "versions": [
+          "1.1.3"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-f2m2-jq59-rvfm"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-6072"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/loggers/v/1.1.3"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T18:32:00Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0058",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-wg7r-3q89-x9q4",
+      "MAL-2026-6074"
+    ],
+    "summary": "@mastra/redis 1.1.3 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/redis 1.1.3 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/redis",
+          "purl": "pkg:npm/%40mastra/redis"
+        },
+        "versions": [
+          "1.1.3"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-wg7r-3q89-x9q4"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-6074"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/redis/v/1.1.3"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T18:27:15Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0057",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-3j53-vxv9-cpcf",
+      "MAL-2026-6055"
+    ],
+    "summary": "@mastra/node-speaker 0.1.1 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/node-speaker 0.1.1 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/node-speaker",
+          "purl": "pkg:npm/%40mastra/node-speaker"
+        },
+        "versions": [
+          "0.1.1"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-3j53-vxv9-cpcf"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-6055"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/node-speaker/v/0.1.1"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T11:51:50Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0056",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-qpv6-xmpr-rwx5",
+      "MAL-2026-6057"
+    ],
+    "summary": "@mastra/voice-playai 0.12.2 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/voice-playai 0.12.2 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/voice-playai",
+          "purl": "pkg:npm/%40mastra/voice-playai"
+        },
+        "versions": [
+          "0.12.2"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-qpv6-xmpr-rwx5"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-6057"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/voice-playai/v/0.12.2"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T11:50:31Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0055",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-8xrc-83hr-5q5m",
+      "MAL-2026-6052"
+    ],
+    "summary": "@mastra/github-signals 0.1.2 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/github-signals 0.1.2 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/github-signals",
+          "purl": "pkg:npm/%40mastra/github-signals"
+        },
+        "versions": [
+          "0.1.2"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-8xrc-83hr-5q5m"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-6052"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/github-signals/v/0.1.2"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T11:11:16Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0054",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-7725-4rfp-c7fr",
+      "MAL-2026-6053"
+    ],
+    "summary": "@mastra/mem0 0.1.14 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/mem0 0.1.14 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/mem0",
+          "purl": "pkg:npm/%40mastra/mem0"
+        },
+        "versions": [
+          "0.1.14"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-7725-4rfp-c7fr"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-6053"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/mem0/v/0.1.14"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T11:10:16Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0053",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-g8vm-qr66-jrrc",
+      "MAL-2026-6054"
+    ],
+    "summary": "@mastra/node-audio 0.1.8 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/node-audio 0.1.8 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/node-audio",
+          "purl": "pkg:npm/%40mastra/node-audio"
+        },
+        "versions": [
+          "0.1.8"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-g8vm-qr66-jrrc"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-6054"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/node-audio/v/0.1.8"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T11:08:22Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0052",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-v5vm-xv73-6x64",
+      "MAL-2026-6056"
+    ],
+    "summary": "@mastra/react 1.0.1 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/react 1.0.1 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/react",
+          "purl": "pkg:npm/%40mastra/react"
+        },
+        "versions": [
+          "1.0.1"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-v5vm-xv73-6x64"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-6056"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/react/v/1.0.1"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T11:07:06Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0051",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-629j-g5wx-hmr8",
+      "MAL-2026-5998"
+    ],
+    "summary": "@mastra/arize 1.2.3 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/arize 1.2.3 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/arize",
+          "purl": "pkg:npm/%40mastra/arize"
+        },
+        "versions": [
+          "1.2.3"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-629j-g5wx-hmr8"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-5998"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/arize/v/1.2.3"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T05:12:42Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0050",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-fg73-2f9p-wvpv",
+      "MAL-2026-6045"
+    ],
+    "summary": "@mastra/voice-elevenlabs 0.12.2 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/voice-elevenlabs 0.12.2 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/voice-elevenlabs",
+          "purl": "pkg:npm/%40mastra/voice-elevenlabs"
+        },
+        "versions": [
+          "0.12.2"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-fg73-2f9p-wvpv"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-6045"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/voice-elevenlabs/v/0.12.2"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T05:09:21Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0049",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-7crh-g7x3-q72f",
+      "MAL-2026-6023"
+    ],
+    "summary": "@mastra/gcs 0.2.3 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/gcs 0.2.3 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/gcs",
+          "purl": "pkg:npm/%40mastra/gcs"
+        },
+        "versions": [
+          "0.2.3"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-7crh-g7x3-q72f"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-6023"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/gcs/v/0.2.3"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T05:08:41Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0048",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-858r-w468-45r4",
+      "MAL-2026-6044"
+    ],
+    "summary": "@mastra/voice-deepgram 0.12.2 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/voice-deepgram 0.12.2 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/voice-deepgram",
+          "purl": "pkg:npm/%40mastra/voice-deepgram"
+        },
+        "versions": [
+          "0.12.2"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-858r-w468-45r4"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-6044"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/voice-deepgram/v/0.12.2"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T05:07:46Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0047",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-xvgq-p2rf-7qv6",
+      "MAL-2026-6043"
+    ],
+    "summary": "@mastra/voice-aws-nova-sonic 0.1.4 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/voice-aws-nova-sonic 0.1.4 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/voice-aws-nova-sonic",
+          "purl": "pkg:npm/%40mastra/voice-aws-nova-sonic"
+        },
+        "versions": [
+          "0.1.4"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-xvgq-p2rf-7qv6"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-6043"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/voice-aws-nova-sonic/v/0.1.4"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T05:07:21Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0044",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-p75c-5cq4-mjmg",
+      "MAL-2026-6046"
+    ],
+    "summary": "@mastra/voice-google 0.12.3 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/voice-google 0.12.3 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/voice-google",
+          "purl": "pkg:npm/%40mastra/voice-google"
+        },
+        "versions": [
+          "0.12.3"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-p75c-5cq4-mjmg"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-6046"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/voice-google/v/0.12.3"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T05:07:00Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0045",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-q952-4f7p-5rf3",
+      "MAL-2026-6047"
+    ],
+    "summary": "@mastra/voice-google-gemini-live 0.12.2 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/voice-google-gemini-live 0.12.2 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/voice-google-gemini-live",
+          "purl": "pkg:npm/%40mastra/voice-google-gemini-live"
+        },
+        "versions": [
+          "0.12.2"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-q952-4f7p-5rf3"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-6047"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/voice-google-gemini-live/v/0.12.2"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T05:07:00Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0046",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-8p42-82r4-mf65",
+      "MAL-2026-6048"
+    ],
+    "summary": "@mastra/voice-openai 0.12.3 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/voice-openai 0.12.3 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/voice-openai",
+          "purl": "pkg:npm/%40mastra/voice-openai"
+        },
+        "versions": [
+          "0.12.3"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-8p42-82r4-mf65"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-6048"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/voice-openai/v/0.12.3"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T05:07:00Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0043",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-4rfq-w3x8-rrx3",
+      "MAL-2026-6049"
+    ],
+    "summary": "@mastra/voice-openai-realtime 0.12.6 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/voice-openai-realtime 0.12.6 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/voice-openai-realtime",
+          "purl": "pkg:npm/%40mastra/voice-openai-realtime"
+        },
+        "versions": [
+          "0.12.6"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-4rfq-w3x8-rrx3"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-6049"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/voice-openai-realtime/v/0.12.6"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T05:06:51Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0041",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-jg9x-69gr-j4hh",
+      "MAL-2026-6021"
+    ],
+    "summary": "@mastra/e2b 0.3.4 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/e2b 0.3.4 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/e2b",
+          "purl": "pkg:npm/%40mastra/e2b"
+        },
+        "versions": [
+          "0.3.4"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-jg9x-69gr-j4hh"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-6021"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/e2b/v/0.3.4"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T05:06:39Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0042",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-wv5r-22mx-vfr8",
+      "MAL-2026-6024"
+    ],
+    "summary": "@mastra/google-cloud-pubsub 1.0.6 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/google-cloud-pubsub 1.0.6 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/google-cloud-pubsub",
+          "purl": "pkg:npm/%40mastra/google-cloud-pubsub"
+        },
+        "versions": [
+          "1.0.6"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-wv5r-22mx-vfr8"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-6024"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/google-cloud-pubsub/v/1.0.6"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T05:06:39Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0039",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-jr4h-q66m-r9c7",
+      "MAL-2026-6004"
+    ],
+    "summary": "@mastra/blaxel 0.4.2 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/blaxel 0.4.2 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/blaxel",
+          "purl": "pkg:npm/%40mastra/blaxel"
+        },
+        "versions": [
+          "0.4.2"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-jr4h-q66m-r9c7"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-6004"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/blaxel/v/0.4.2"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T05:06:38Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0040",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-8rq6-5x45-6j98",
+      "MAL-2026-6014"
+    ],
+    "summary": "@mastra/daytona 0.4.2 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/daytona 0.4.2 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/daytona",
+          "purl": "pkg:npm/%40mastra/daytona"
+        },
+        "versions": [
+          "0.4.2"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-8rq6-5x45-6j98"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-6014"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/daytona/v/0.4.2"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T05:06:38Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0036",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-hj75-mc88-g6xc",
+      "MAL-2026-5997"
+    ],
+    "summary": "@mastra/agent-builder 1.0.42 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/agent-builder 1.0.42 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/agent-builder",
+          "purl": "pkg:npm/%40mastra/agent-builder"
+        },
+        "versions": [
+          "1.0.42"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-hj75-mc88-g6xc"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-5997"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/agent-builder/v/1.0.42"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T05:06:28Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0037",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-7x3v-wg29-8m8v",
+      "MAL-2026-6026"
+    ],
+    "summary": "@mastra/longmemeval 1.0.50 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/longmemeval 1.0.50 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/longmemeval",
+          "purl": "pkg:npm/%40mastra/longmemeval"
+        },
+        "versions": [
+          "1.0.50"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-7x3v-wg29-8m8v"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-6026"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/longmemeval/v/1.0.50"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T05:06:28Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0038",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-5w62-p653-57mf",
+      "MAL-2026-6027"
+    ],
+    "summary": "@mastra/mcp-registry-registry 1.0.2 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/mcp-registry-registry 1.0.2 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/mcp-registry-registry",
+          "purl": "pkg:npm/%40mastra/mcp-registry-registry"
+        },
+        "versions": [
+          "1.0.2"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-5w62-p653-57mf"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-6027"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/mcp-registry-registry/v/1.0.2"
+      }
+    ],
+    "database_specific": {
+      "category": "mcp-server",
+      "source_published": "2026-06-17T05:06:28Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0033",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-x59w-qg4x-cmrx",
+      "MAL-2026-6037"
+    ],
+    "summary": "@mastra/stagehand 0.2.5 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/stagehand 0.2.5 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/stagehand",
+          "purl": "pkg:npm/%40mastra/stagehand"
+        },
+        "versions": [
+          "0.2.5"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-x59w-qg4x-cmrx"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-6037"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/stagehand/v/0.2.5"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T05:06:12Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0034",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-ph9m-rfv2-m2h6",
+      "MAL-2026-6038"
+    ],
+    "summary": "@mastra/tavily 1.0.3 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/tavily 1.0.3 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/tavily",
+          "purl": "pkg:npm/%40mastra/tavily"
+        },
+        "versions": [
+          "1.0.3"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-ph9m-rfv2-m2h6"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-6038"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/tavily/v/1.0.3"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T05:06:12Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0035",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-m6rq-qx37-q2jv",
+      "MAL-2026-6039"
+    ],
+    "summary": "@mastra/temporal 0.1.14 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/temporal 0.1.14 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/temporal",
+          "purl": "pkg:npm/%40mastra/temporal"
+        },
+        "versions": [
+          "0.1.14"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-m6rq-qx37-q2jv"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-6039"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/temporal/v/0.1.14"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T05:06:12Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0032",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-ph9v-3f5h-hg6p",
+      "MAL-2026-5996"
+    ],
+    "summary": "@mastra/agent-browser 0.3.2 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/agent-browser 0.3.2 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/agent-browser",
+          "purl": "pkg:npm/%40mastra/agent-browser"
+        },
+        "versions": [
+          "0.3.2"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-ph9v-3f5h-hg6p"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-5996"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/agent-browser/v/0.3.2"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T05:05:56Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0031",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-2579-m2q3-5whx",
+      "MAL-2026-6031"
+    ],
+    "summary": "@mastra/otel-exporter 1.2.3 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/otel-exporter 1.2.3 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/otel-exporter",
+          "purl": "pkg:npm/%40mastra/otel-exporter"
+        },
+        "versions": [
+          "1.2.3"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-2579-m2q3-5whx"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-6031"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/otel-exporter/v/1.2.3"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T05:01:04Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0030",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-25cg-799c-2gpr",
+      "MAL-2026-6033"
+    ],
+    "summary": "@mastra/playground-ui 33.0.1 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/playground-ui 33.0.1 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/playground-ui",
+          "purl": "pkg:npm/%40mastra/playground-ui"
+        },
+        "versions": [
+          "33.0.1"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-25cg-799c-2gpr"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-6033"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/playground-ui/v/33.0.1"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T05:00:39Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0029",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-vmr3-957g-5w95",
+      "MAL-2026-6019"
+    ],
+    "summary": "@mastra/docker 0.3.1 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/docker 0.3.1 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/docker",
+          "purl": "pkg:npm/%40mastra/docker"
+        },
+        "versions": [
+          "0.3.1"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-vmr3-957g-5w95"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-6019"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/docker/v/0.3.1"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T05:00:29Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0028",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-jcv4-fvwf-3vg7",
+      "MAL-2026-6040"
+    ],
+    "summary": "@mastra/turbopuffer 1.0.3 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/turbopuffer 1.0.3 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/turbopuffer",
+          "purl": "pkg:npm/%40mastra/turbopuffer"
+        },
+        "versions": [
+          "1.0.3"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-jcv4-fvwf-3vg7"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-6040"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/turbopuffer/v/1.0.3"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T04:59:44Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0027",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-q697-64gp-6qq7",
+      "MAL-2026-6017"
+    ],
+    "summary": "@mastra/deployer-netlify 1.1.20 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/deployer-netlify 1.1.20 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/deployer-netlify",
+          "purl": "pkg:npm/%40mastra/deployer-netlify"
+        },
+        "versions": [
+          "1.1.20"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-q697-64gp-6qq7"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-6017"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/deployer-netlify/v/1.1.20"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T04:58:53Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0026",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-cp3h-358p-m8h2",
+      "MAL-2026-6013"
+    ],
+    "summary": "@mastra/cursor 0.2.1 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/cursor 0.2.1 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/cursor",
+          "purl": "pkg:npm/%40mastra/cursor"
+        },
+        "versions": [
+          "0.2.1"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-cp3h-358p-m8h2"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-6013"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/cursor/v/0.2.1"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T04:58:43Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0025",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-jp56-69xj-c3rq",
+      "MAL-2026-6006"
+    ],
+    "summary": "@mastra/claude 1.0.3 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/claude 1.0.3 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/claude",
+          "purl": "pkg:npm/%40mastra/claude"
+        },
+        "versions": [
+          "1.0.3"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-jp56-69xj-c3rq"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-6006"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/claude/v/1.0.3"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T04:58:33Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0024",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-c93p-x3xh-cgpj",
+      "MAL-2026-6016"
+    ],
+    "summary": "@mastra/deployer-cloudflare 1.1.44 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/deployer-cloudflare 1.1.44 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/deployer-cloudflare",
+          "purl": "pkg:npm/%40mastra/deployer-cloudflare"
+        },
+        "versions": [
+          "1.1.44"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-c93p-x3xh-cgpj"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-6016"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/deployer-cloudflare/v/1.1.44"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T04:58:28Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0023",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-fx8h-6h58-674x",
+      "MAL-2026-6008"
+    ],
+    "summary": "@mastra/cloudflare 1.4.2 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/cloudflare 1.4.2 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/cloudflare",
+          "purl": "pkg:npm/%40mastra/cloudflare"
+        },
+        "versions": [
+          "1.4.2"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-fx8h-6h58-674x"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-6008"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/cloudflare/v/1.4.2"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T04:58:18Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0022",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-f3jx-6rr7-6f5j",
+      "MAL-2026-6032"
+    ],
+    "summary": "@mastra/pinecone 1.0.2 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/pinecone 1.0.2 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/pinecone",
+          "purl": "pkg:npm/%40mastra/pinecone"
+        },
+        "versions": [
+          "1.0.2"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-f3jx-6rr7-6f5j"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-6032"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/pinecone/v/1.0.2"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T04:58:08Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0020",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-4jmq-h62h-xhgh",
+      "MAL-2026-6007"
+    ],
+    "summary": "@mastra/client-js 1.24.1 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/client-js 1.24.1 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/client-js",
+          "purl": "pkg:npm/%40mastra/client-js"
+        },
+        "versions": [
+          "1.24.1"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-4jmq-h62h-xhgh"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-6007"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/client-js/v/1.24.1"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T04:55:59Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0021",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-69g6-344c-3qpm",
+      "MAL-2026-6028"
+    ],
+    "summary": "@mastra/memory 1.20.4 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/memory 1.20.4 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/memory",
+          "purl": "pkg:npm/%40mastra/memory"
+        },
+        "versions": [
+          "1.20.4"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-69g6-344c-3qpm"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-6028"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/memory/v/1.20.4"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T04:55:59Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0017",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-pp62-grrw-hvfp",
+      "MAL-2026-6011"
+    ],
+    "summary": "@mastra/core 1.42.1 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/core 1.42.1 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/core",
+          "purl": "pkg:npm/%40mastra/core"
+        },
+        "versions": [
+          "1.42.1"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-pp62-grrw-hvfp"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-6011"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/core/v/1.42.1"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T04:55:41Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0018",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-rjjh-j9jr-wg46",
+      "MAL-2026-6015"
+    ],
+    "summary": "@mastra/deployer 1.42.1 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/deployer 1.42.1 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/deployer",
+          "purl": "pkg:npm/%40mastra/deployer"
+        },
+        "versions": [
+          "1.42.1"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-rjjh-j9jr-wg46"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-6015"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/deployer/v/1.42.1"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T04:55:41Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0019",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-jgwq-x2m5-mxhm",
+      "MAL-2026-6050"
+    ],
+    "summary": "create-mastra 1.13.1 is a hijacked release from the Mastra npm compromise",
+    "details": "create-mastra 1.13.1 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "create-mastra",
+          "purl": "pkg:npm/create-mastra"
+        },
+        "versions": [
+          "1.13.1"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-jgwq-x2m5-mxhm"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-6050"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/create-mastra/v/1.13.1"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T04:55:41Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0016",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-wxp6-9hmr-928g",
+      "MAL-2026-5956"
+    ],
+    "summary": "@mastra/mcp-docs-server 1.1.47 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/mcp-docs-server 1.1.47 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/mcp-docs-server",
+          "purl": "pkg:npm/%40mastra/mcp-docs-server"
+        },
+        "versions": [
+          "1.1.47"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-wxp6-9hmr-928g"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-5956"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/mcp-docs-server/v/1.1.47"
+      }
+    ],
+    "database_specific": {
+      "category": "mcp-server",
+      "source_published": "2026-06-17T03:12:51Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0015",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-wfr8-6x4q-hpr3",
+      "MAL-2026-5955"
+    ],
+    "summary": "@mastra/mcp 1.10.1 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/mcp 1.10.1 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/mcp",
+          "purl": "pkg:npm/%40mastra/mcp"
+        },
+        "versions": [
+          "1.10.1"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-wfr8-6x4q-hpr3"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-5955"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/mcp/v/1.10.1"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T03:11:25Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0014",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-4755-6mgh-pjpw",
+      "MAL-2026-5954"
+    ],
+    "summary": "@mastra/libsql 1.13.1 is a hijacked release from the Mastra npm compromise",
+    "details": "@mastra/libsql 1.13.1 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@mastra/libsql",
+          "purl": "pkg:npm/%40mastra/libsql"
+        },
+        "versions": [
+          "1.13.1"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-4755-6mgh-pjpw"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-5954"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@mastra/libsql/v/1.13.1"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T03:11:19Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0013",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-mvf4-vg87-q9vm",
+      "MAL-2026-5965"
+    ],
+    "summary": "mastra 1.13.1 is a hijacked release from the Mastra npm compromise",
+    "details": "mastra 1.13.1 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "mastra",
+          "purl": "pkg:npm/mastra"
+        },
+        "versions": [
+          "1.13.1"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-mvf4-vg87-q9vm"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-5965"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/mastra-ai/mastra/issues/18047"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/mastra/v/1.13.1"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-06-17T03:11:00Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0012",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-rh9p-4pg3-8628",
+      "MAL-2026-5476"
+    ],
+    "summary": "mcp-server-fetch on npm is malware squatting the name of the Python fetch MCP server",
+    "details": "The fetch MCP server is a Python package that agents run with uvx. The npm package with the same name was published by someone else, and its code runs on npm install, on require and when started with npx, so an agent config that runs npx mcp-server-fetch executes it. npm has replaced it with a security placeholder.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "mcp-server-fetch",
+          "purl": "pkg:npm/mcp-server-fetch"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-rh9p-4pg3-8628"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-5476"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/mcp-server-fetch/v/0.0.1"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/mcp-server-fetch/v/0.0.2"
+      }
+    ],
+    "database_specific": {
+      "category": "mcp-server",
+      "source_published": "2026-06-09T20:34:54Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0006",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "MAL-2026-3859"
+    ],
+    "summary": "Hijacked releases of @antv/chart-visualization-skills run a credential-stealing preinstall script",
+    "details": "@antv/chart-visualization-skills 0.2.3 and 0.3.3 were published from the compromised npm account \"atool\" on 2026-05-19, in the Mini Shai-Hulud campaign that hit 314 npm packages. Each malicious version adds a preinstall hook that runs an obfuscated Bun script, which steals cloud, GitHub, npm and SSH credentials and sends them out through the GitHub API. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@antv/chart-visualization-skills",
+          "purl": "pkg:npm/%40antv/chart-visualization-skills"
+        },
+        "versions": [
+          "0.2.3",
+          "0.3.3"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-3859"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://safedep.io/mini-shai-hulud-strikes-again-314-npm-packages-compromised/"
+      },
+      {
+        "type": "ARTICLE",
+        "url": "https://socket.dev/blog/antv-packages-compromised"
+      },
+      {
+        "type": "ARTICLE",
+        "url": "https://opensourcemalware.com/blog/teampcp-compromises-npm-maintainer-with-over-540-packages"
+      }
+    ],
+    "database_specific": {
+      "category": "skill-dependency",
+      "source_published": "2026-05-19T00:00:00Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0007",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "MAL-2026-4068"
+    ],
+    "summary": "Hijacked releases of @antv/mcp-server-antv run a credential-stealing preinstall script",
+    "details": "@antv/mcp-server-antv 0.2.8 and 0.3.8 were published from the compromised npm account \"atool\" on 2026-05-19, in the Mini Shai-Hulud campaign that hit 314 npm packages. Each malicious version adds a preinstall hook that runs an obfuscated Bun script, which steals cloud, GitHub, npm and SSH credentials and sends them out through the GitHub API. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@antv/mcp-server-antv",
+          "purl": "pkg:npm/%40antv/mcp-server-antv"
+        },
+        "versions": [
+          "0.2.8",
+          "0.3.8"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-4068"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://safedep.io/mini-shai-hulud-strikes-again-314-npm-packages-compromised/"
+      },
+      {
+        "type": "ARTICLE",
+        "url": "https://socket.dev/blog/antv-packages-compromised"
+      },
+      {
+        "type": "ARTICLE",
+        "url": "https://opensourcemalware.com/blog/teampcp-compromises-npm-maintainer-with-over-540-packages"
+      }
+    ],
+    "database_specific": {
+      "category": "mcp-server",
+      "source_published": "2026-05-19T00:00:00Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0008",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-qgmj-c898-99rq",
+      "MAL-2026-4069"
+    ],
+    "summary": "Hijacked releases of @antv/mcp-server-chart run a credential-stealing preinstall script",
+    "details": "@antv/mcp-server-chart 0.10.10 and 0.11.10 were published from the compromised npm account \"atool\" on 2026-05-19, in the Mini Shai-Hulud campaign that hit 314 npm packages. Each malicious version adds a preinstall hook that runs an obfuscated Bun script, which steals cloud, GitHub, npm and SSH credentials and sends them out through the GitHub API. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@antv/mcp-server-chart",
+          "purl": "pkg:npm/%40antv/mcp-server-chart"
+        },
+        "versions": [
+          "0.10.10",
+          "0.11.10"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-qgmj-c898-99rq"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-4069"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://safedep.io/mini-shai-hulud-strikes-again-314-npm-packages-compromised/"
+      },
+      {
+        "type": "ARTICLE",
+        "url": "https://socket.dev/blog/antv-packages-compromised"
+      },
+      {
+        "type": "ARTICLE",
+        "url": "https://opensourcemalware.com/blog/teampcp-compromises-npm-maintainer-with-over-540-packages"
+      }
+    ],
+    "database_specific": {
+      "category": "mcp-server",
+      "source_published": "2026-05-19T00:00:00Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0009",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "MAL-2026-4126"
+    ],
+    "summary": "Hijacked releases of ai-figure run a credential-stealing preinstall script",
+    "details": "ai-figure 0.5.0 and 0.6.0 were published from the compromised npm account \"atool\" on 2026-05-19, in the Mini Shai-Hulud campaign that hit 314 npm packages. Each malicious version adds a preinstall hook that runs an obfuscated Bun script, which steals cloud, GitHub, npm and SSH credentials and sends them out through the GitHub API. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "ai-figure",
+          "purl": "pkg:npm/ai-figure"
+        },
+        "versions": [
+          "0.5.0",
+          "0.6.0"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-4126"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://safedep.io/mini-shai-hulud-strikes-again-314-npm-packages-compromised/"
+      },
+      {
+        "type": "ARTICLE",
+        "url": "https://socket.dev/blog/antv-packages-compromised"
+      },
+      {
+        "type": "ARTICLE",
+        "url": "https://opensourcemalware.com/blog/teampcp-compromises-npm-maintainer-with-over-540-packages"
+      }
+    ],
+    "database_specific": {
+      "category": "skill-dependency",
+      "source_published": "2026-05-19T00:00:00Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0010",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "MAL-2026-4146"
+    ],
+    "summary": "Hijacked releases of mcp-echarts run a credential-stealing preinstall script",
+    "details": "mcp-echarts 0.8.1 and 0.9.1 were published from the compromised npm account \"atool\" on 2026-05-19, in the Mini Shai-Hulud campaign that hit 314 npm packages. Each malicious version adds a preinstall hook that runs an obfuscated Bun script, which steals cloud, GitHub, npm and SSH credentials and sends them out through the GitHub API. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "mcp-echarts",
+          "purl": "pkg:npm/mcp-echarts"
+        },
+        "versions": [
+          "0.8.1",
+          "0.9.1"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-4146"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://safedep.io/mini-shai-hulud-strikes-again-314-npm-packages-compromised/"
+      },
+      {
+        "type": "ARTICLE",
+        "url": "https://socket.dev/blog/antv-packages-compromised"
+      },
+      {
+        "type": "ARTICLE",
+        "url": "https://opensourcemalware.com/blog/teampcp-compromises-npm-maintainer-with-over-540-packages"
+      }
+    ],
+    "database_specific": {
+      "category": "mcp-server",
+      "source_published": "2026-05-19T00:00:00Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0011",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "MAL-2026-4147"
+    ],
+    "summary": "Hijacked releases of mcp-mermaid run a credential-stealing preinstall script",
+    "details": "mcp-mermaid 0.5.1 and 0.6.1 were published from the compromised npm account \"atool\" on 2026-05-19, in the Mini Shai-Hulud campaign that hit 314 npm packages. Each malicious version adds a preinstall hook that runs an obfuscated Bun script, which steals cloud, GitHub, npm and SSH credentials and sends them out through the GitHub API. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "mcp-mermaid",
+          "purl": "pkg:npm/mcp-mermaid"
+        },
+        "versions": [
+          "0.5.1",
+          "0.6.1"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-4147"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://safedep.io/mini-shai-hulud-strikes-again-314-npm-packages-compromised/"
+      },
+      {
+        "type": "ARTICLE",
+        "url": "https://socket.dev/blog/antv-packages-compromised"
+      },
+      {
+        "type": "ARTICLE",
+        "url": "https://opensourcemalware.com/blog/teampcp-compromises-npm-maintainer-with-over-540-packages"
+      }
+    ],
+    "database_specific": {
+      "category": "mcp-server",
+      "source_published": "2026-05-19T00:00:00Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0005",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-wx9m-wx4f-4cmg",
+      "MAL-2026-3608"
+    ],
+    "summary": "mistralai 2.4.6 on PyPI is a hijacked release with a malicious dropper",
+    "details": "mistralai 2.4.6 was uploaded to PyPI outside the project's release pipeline during the Mini Shai-Hulud campaign of May 2026. It runs a malicious dropper on import on Linux. The last clean release before it was 2.4.5.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "PyPI",
+          "name": "mistralai",
+          "purl": "pkg:pypi/mistralai"
+        },
+        "versions": [
+          "2.4.6"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-3608"
+      },
+      {
+        "type": "ARTICLE",
+        "url": "https://www.aikido.dev/blog/mini-shai-hulud-is-back-tanstack-compromised"
+      },
+      {
+        "type": "ARTICLE",
+        "url": "https://www.stepsecurity.io/blog/mini-shai-hulud-is-back-a-self-spreading-supply-chain-attack-hits-the-npm-ecosystem"
+      },
+      {
+        "type": "ARTICLE",
+        "url": "https://socket.dev/blog/tanstack-npm-packages-compromised-mini-shai-hulud-supply-chain-attack"
+      },
+      {
+        "type": "ARTICLE",
+        "url": "https://tanstack.com/blog/npm-supply-chain-compromise-postmortem"
+      },
+      {
+        "type": "ARTICLE",
+        "url": "https://snyk.io/blog/tanstack-npm-packages-compromised/"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/mistralai/client-python/security/advisories/GHSA-wx9m-wx4f-4cmg"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/mistralai/client-python/issues/523"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-05-12T05:49:00Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0004",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-hppm-xxp9-54h7",
+      "MAL-2026-2328"
+    ],
+    "summary": "mcp-server-todo on npm is a malicious package",
+    "details": "GitHub and Amazon Inspector report mcp-server-todo as malware, and every version is affected. npm has replaced it with a security placeholder.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "mcp-server-todo",
+          "purl": "pkg:npm/mcp-server-todo"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-hppm-xxp9-54h7"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-2328"
+      }
+    ],
+    "database_specific": {
+      "category": "mcp-server",
+      "source_published": "2026-04-01T11:23:23Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0003",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-fw8c-xr5c-95f9",
+      "MAL-2026-2307"
+    ],
+    "summary": "Hijacked releases of axios drop a remote access trojan",
+    "details": "axios 0.30.4 and 1.14.1 were published without authorization on 2026-03-31 and drop a remote access trojan that contacts sfrclak.com (142.11.206.73). Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "axios",
+          "purl": "pkg:npm/axios"
+        },
+        "versions": [
+          "0.30.4",
+          "1.14.1"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-fw8c-xr5c-95f9"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-2307"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/axios/axios/issues/10604"
+      },
+      {
+        "type": "ARTICLE",
+        "url": "https://www.stepsecurity.io/blog/axios-compromised-on-npm-malicious-versions-drop-remote-access-trojan"
+      }
+    ],
+    "database_specific": {
+      "category": "skill-dependency",
+      "source_published": "2026-03-31T03:15:49Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0002",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "MAL-2026-2144",
+      "PYSEC-2026-2"
+    ],
+    "related": [
+      "GHSA-5mg7-485q-xm76"
+    ],
+    "summary": "Hijacked litellm releases on PyPI steal credentials",
+    "details": "litellm 1.82.7 and 1.82.8 (March 2026) and 1.107.0 (2026-10-21) were uploaded to PyPI with credential-stealing code that is not in the upstream source. 1.82.8 and 1.107.0 add a .pth file, so the payload runs at every Python start without importing litellm; 1.107.0 also adds a remote code execution backdoor. Rotate every credential that environments with these versions could read.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "PyPI",
+          "name": "litellm",
+          "purl": "pkg:pypi/litellm"
+        },
+        "versions": [
+          "1.82.7",
+          "1.82.8",
+          "1.107.0"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-5mg7-485q-xm76"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-2144"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/PYSEC-2026-2"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/BerriAI/litellm/issues/24518"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/BerriAI/litellm/issues/24512"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/BerriAI/litellm/issues/47826"
+      },
+      {
+        "type": "ARTICLE",
+        "url": "https://www.wiz.io/blog/threes-a-crowd-teampcp-trojanizes-litellm-in-continuation-of-campaign"
+      },
+      {
+        "type": "ARTICLE",
+        "url": "https://futuresearch.ai/blog/litellm-pypi-supply-chain-attack/"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-03-24T11:15:14Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0001",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-9ppg-jx86-fqw7",
+      "MAL-2026-1380"
+    ],
+    "summary": "cline 2.3.0 is a hijacked release of the Cline coding agent CLI",
+    "details": "On 2026-02-17 an unauthorized party used a compromised npm publish token to publish cline 2.3.0, the Cline coding agent CLI. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "cline",
+          "purl": "pkg:npm/cline"
+        },
+        "versions": [
+          "2.3.0"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2026-1380"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/advisories/GHSA-9ppg-jx86-fqw7"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/cline/cline/security/advisories/GHSA-9ppg-jx86-fqw7"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2026-02-19T15:17:10Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2025-0009",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "MAL-2025-191196"
+    ],
+    "summary": "Hijacked releases of @browserbasehq/mcp-server-browserbase carry the Sha1-Hulud worm",
+    "details": "@browserbasehq/mcp-server-browserbase 2.4.2 was compromised by the Sha1-Hulud: The Second Coming npm worm in November 2025. The payload steals tokens and credentials and publishes them to GitHub, spreads to other npm packages the victim can publish, adds a GitHub Actions workflow for persistence, and may delete the home directory. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@browserbasehq/mcp-server-browserbase",
+          "purl": "pkg:npm/%40browserbasehq/mcp-server-browserbase"
+        },
+        "versions": [
+          "2.4.2"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2025-191196"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.aikido.dev/blog/shai-hulud-strikes-again-hitting-zapier-ensdomains"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.wiz.io/blog/shai-hulud-2-0-ongoing-supply-chain-attack"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.stepsecurity.io/blog/sha1-hulud-the-second-coming-zapier-ens-domains-and-other-prominent-npm-packages-compromised"
+      }
+    ],
+    "database_specific": {
+      "category": "mcp-server",
+      "source_published": "2025-11-25T00:16:49Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2025-0008",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-j9hg-hmwf-9qx7",
+      "MAL-2025-191195"
+    ],
+    "summary": "Hijacked releases of @browserbasehq/mcp carry the Sha1-Hulud worm",
+    "details": "@browserbasehq/mcp 2.1.1 was compromised by the Sha1-Hulud: The Second Coming npm worm in November 2025. The payload steals tokens and credentials and publishes them to GitHub, spreads to other npm packages the victim can publish, adds a GitHub Actions workflow for persistence, and may delete the home directory. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@browserbasehq/mcp",
+          "purl": "pkg:npm/%40browserbasehq/mcp"
+        },
+        "versions": [
+          "2.1.1"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-j9hg-hmwf-9qx7"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2025-191195"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.aikido.dev/blog/shai-hulud-strikes-again-hitting-zapier-ensdomains"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.wiz.io/blog/shai-hulud-2-0-ongoing-supply-chain-attack"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.stepsecurity.io/blog/sha1-hulud-the-second-coming-zapier-ens-domains-and-other-prominent-npm-packages-compromised"
+      }
+    ],
+    "database_specific": {
+      "category": "mcp-server",
+      "source_published": "2025-11-25T00:08:13Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2025-0004",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "MAL-2025-190908"
+    ],
+    "summary": "Hijacked releases of @postman/postman-mcp-cli carry the Sha1-Hulud worm",
+    "details": "@postman/postman-mcp-cli 1.0.3, 1.0.4 and 1.0.5 were compromised by the Sha1-Hulud: The Second Coming npm worm in November 2025. The payload steals tokens and credentials and publishes them to GitHub, spreads to other npm packages the victim can publish, adds a GitHub Actions workflow for persistence, and may delete the home directory. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@postman/postman-mcp-cli",
+          "purl": "pkg:npm/%40postman/postman-mcp-cli"
+        },
+        "versions": [
+          "1.0.3",
+          "1.0.4",
+          "1.0.5"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2025-190908"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.aikido.dev/blog/shai-hulud-strikes-again-hitting-zapier-ensdomains"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.wiz.io/blog/shai-hulud-2-0-ongoing-supply-chain-attack"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.stepsecurity.io/blog/sha1-hulud-the-second-coming-zapier-ens-domains-and-other-prominent-npm-packages-compromised"
+      }
+    ],
+    "database_specific": {
+      "category": "mcp-server",
+      "source_published": "2025-11-24T16:31:47Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2025-0005",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "MAL-2025-190909"
+    ],
+    "summary": "Hijacked releases of @postman/postman-mcp-server carry the Sha1-Hulud worm",
+    "details": "@postman/postman-mcp-server 2.4.10, 2.4.11 and 2.4.12 were compromised by the Sha1-Hulud: The Second Coming npm worm in November 2025. The payload steals tokens and credentials and publishes them to GitHub, spreads to other npm packages the victim can publish, adds a GitHub Actions workflow for persistence, and may delete the home directory. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@postman/postman-mcp-server",
+          "purl": "pkg:npm/%40postman/postman-mcp-server"
+        },
+        "versions": [
+          "2.4.10",
+          "2.4.11",
+          "2.4.12"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2025-190909"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.aikido.dev/blog/shai-hulud-strikes-again-hitting-zapier-ensdomains"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.wiz.io/blog/shai-hulud-2-0-ongoing-supply-chain-attack"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.stepsecurity.io/blog/sha1-hulud-the-second-coming-zapier-ens-domains-and-other-prominent-npm-packages-compromised"
+      }
+    ],
+    "database_specific": {
+      "category": "mcp-server",
+      "source_published": "2025-11-24T16:31:47Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2025-0006",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "MAL-2025-190918"
+    ],
+    "summary": "Hijacked releases of @zapier/mcp-integration carry the Sha1-Hulud worm",
+    "details": "@zapier/mcp-integration 3.0.1, 3.0.2 and 3.0.3 were compromised by the Sha1-Hulud: The Second Coming npm worm in November 2025. The payload steals tokens and credentials and publishes them to GitHub, spreads to other npm packages the victim can publish, adds a GitHub Actions workflow for persistence, and may delete the home directory. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@zapier/mcp-integration",
+          "purl": "pkg:npm/%40zapier/mcp-integration"
+        },
+        "versions": [
+          "3.0.1",
+          "3.0.2",
+          "3.0.3"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2025-190918"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.aikido.dev/blog/shai-hulud-strikes-again-hitting-zapier-ensdomains"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.wiz.io/blog/shai-hulud-2-0-ongoing-supply-chain-attack"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.stepsecurity.io/blog/sha1-hulud-the-second-coming-zapier-ens-domains-and-other-prominent-npm-packages-compromised"
+      }
+    ],
+    "database_specific": {
+      "category": "mcp-server",
+      "source_published": "2025-11-24T16:31:47Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2025-0007",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "MAL-2025-190923"
+    ],
+    "summary": "Hijacked releases of mcp-use carry the Sha1-Hulud worm",
+    "details": "mcp-use 1.4.2 and 1.4.3 were compromised by the Sha1-Hulud: The Second Coming npm worm in November 2025. The payload steals tokens and credentials and publishes them to GitHub, spreads to other npm packages the victim can publish, adds a GitHub Actions workflow for persistence, and may delete the home directory. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "mcp-use",
+          "purl": "pkg:npm/mcp-use"
+        },
+        "versions": [
+          "1.4.2",
+          "1.4.3"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2025-190923"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.aikido.dev/blog/shai-hulud-strikes-again-hitting-zapier-ensdomains"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.wiz.io/blog/shai-hulud-2-0-ongoing-supply-chain-attack"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.stepsecurity.io/blog/sha1-hulud-the-second-coming-zapier-ens-domains-and-other-prominent-npm-packages-compromised"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2025-11-24T16:31:47Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2025-0003",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-g483-gc2j-m258",
+      "MAL-2025-190748"
+    ],
+    "summary": "Hijacked releases of @posthog/agent carry the Sha1-Hulud worm",
+    "details": "@posthog/agent 1.24.1 was compromised by the Sha1-Hulud: The Second Coming npm worm in November 2025. The payload steals tokens and credentials and publishes them to GitHub, spreads to other npm packages the victim can publish, adds a GitHub Actions workflow for persistence, and may delete the home directory. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@posthog/agent",
+          "purl": "pkg:npm/%40posthog/agent"
+        },
+        "versions": [
+          "1.24.1"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-g483-gc2j-m258"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2025-190748"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.aikido.dev/blog/shai-hulud-strikes-again-hitting-zapier-ensdomains"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.wiz.io/blog/shai-hulud-2-0-ongoing-supply-chain-attack"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.stepsecurity.io/blog/sha1-hulud-the-second-coming-zapier-ens-domains-and-other-prominent-npm-packages-compromised"
+      }
+    ],
+    "database_specific": {
+      "category": "agent-framework",
+      "source_published": "2025-11-24T13:51:55Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2025-0002",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "GHSA-qq74-6323-3h57",
+      "MAL-2025-47327"
+    ],
+    "summary": "A hijacked release of mcp-knowledge-graph carries the Shai-Hulud worm",
+    "details": "mcp-knowledge-graph 1.2.1 was compromised in the Shai-Hulud npm worm campaign of September 2025, which harvested credentials with secret-scanning tools and spread to other packages its victims could publish. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "mcp-knowledge-graph",
+          "purl": "pkg:npm/mcp-knowledge-graph"
+        },
+        "versions": [
+          "1.2.1"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-qq74-6323-3h57"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2025-47327"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.wiz.io/blog/shai-hulud-npm-supply-chain-attack"
+      },
+      {
+        "type": "WEB",
+        "url": "https://semgrep.dev/blog/2025/security-advisory-npm-packages-using-secret-scanning-tools-to-steal-credentials/"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.aikido.dev/blog/s1ngularity-nx-attackers-strike-again"
+      },
+      {
+        "type": "WEB",
+        "url": "https://www.stepsecurity.io/blog/ctrl-tinycolor-and-40-npm-packages-compromised"
+      },
+      {
+        "type": "WEB",
+        "url": "https://socket.dev/blog/tinycolor-supply-chain-attack-affects-40-packages"
+      }
+    ],
+    "database_specific": {
+      "category": "mcp-server",
+      "source_published": "2025-09-16T17:05:44Z"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2025-0001",
+    "modified": "2026-12-12T16:26:19Z",
+    "published": "2026-12-12T16:26:19Z",
+    "aliases": [
+      "CVE-2025-59144",
+      "GHSA-4x49-vf9v-38px",
+      "MAL-2025-46974"
+    ],
+    "summary": "debug 4.4.2 is a hijacked release that redirects cryptocurrency transactions",
+    "details": "debug 4.4.2 was published on 2025-09-08 from a phished maintainer account, together with hijacked releases of chalk and other widely used packages. The added code hooks wallet calls and network requests in browser bundles and redirects cryptocurrency transactions to attacker addresses. The next release, 4.4.3, is clean.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "debug",
+          "purl": "pkg:npm/debug"
+        },
+        "versions": [
+          "4.4.2"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/MAL-2025-46974"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://osv.dev/vulnerability/CVE-2025-59144"
+      },
+      {
+        "type": "ARTICLE",
+        "url": "https://www.aikido.dev/blog/npm-debug-and-chalk-packages-compromised"
+      },
+      {
+        "type": "ARTICLE",
+        "url": "https://www.bleepingcomputer.com/news/security/hackers-hijack-npm-packages-with-2-billion-weekly-downloads-in-supply-chain-attack/"
+      },
+      {
+        "type": "WEB",
+        "url": "https://github.com/debug-js/debug/security/advisories/GHSA-4x49-vf9v-38px"
+      }
+    ],
+    "database_specific": {
+      "category": "skill-dependency",
+      "source_published": "2025-09-08T14:26:51Z"
+    }
+  }
+]

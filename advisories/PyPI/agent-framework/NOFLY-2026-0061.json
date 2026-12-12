@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.6.0",
+  "id": "NOFLY-2026-0061",
+  "modified": "2026-12-12T16:26:19Z",
+  "published": "2026-12-12T16:26:19Z",
+  "aliases": [
+    "MAL-2026-20101",
+    "PYSEC-2026-4388"
+  ],
+  "related": [
+    "GHSA-764m-3ppc-5m73"
+  ],
+  "summary": "Hijacked agent-framework releases on PyPI steal cloud and CI credentials",
+  "details": "agent-framework (Microsoft Agent Framework) 1.26.1 and 1.26.2 were uploaded to PyPI on 2026-11-17 without authorization, repackaged from the clean 1.26.0 wheel. Each adds a .pth startup hook, so the payload runs at every Python start without an import, and collects tokens, cloud and CI credentials, credential files and .env files. Both releases have been removed from PyPI.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "agent-framework",
+        "purl": "pkg:pypi/agent-framework"
+      },
+      "versions": [
+        "1.26.1",
+        "1.26.2"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://osv.dev/vulnerability/MAL-2026-20101"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://osv.dev/vulnerability/PYSEC-2026-4388"
+    },
+    {
+      "type": "ARTICLE",
+      "url": "https://www.ox.security/blog/breaking-hijacked-releases-of-microsofts-official-agent-framework-steals-azure-and-ci-credentials/"
+    },
+    {
+      "type": "ARTICLE",
+      "url": "https://www.wiz.io/blog/malicious-version-of-microsofts-agent-framework-published-to-pypi"
+    },
+    {
+      "type": "WEB",
+      "url": "https://opensourcemalware.com/blog/agent-framework-pypi-compromised"
+    },
+    {
+      "type": "WEB",
+      "url": "https://bad-packages.kam193.eu/pypi/campaign/2026-11-compr-agent-framework"
+    },
+    {
+      "type": "EVIDENCE",
+      "url": "https://inspector.pypi.io/project/agent-framework/1.26.1/packages/6a/ce/71a695e356e692b2b74de921418b41c1aee5d2cd2501fe8e01469083339b/agent_framework-1.26.1-py3-none-any.whl/agent_framework_meta.pth"
+    },
+    {
+      "type": "EVIDENCE",
+      "url": "https://inspector.pypi.io/project/agent-framework/1.26.1/packages/6a/ce/71a695e356e692b2b74de921418b41c1aee5d2cd2501fe8e01469083339b/agent_framework-1.26.1-py3-none-any.whl/agent_framework_meta/__init__.py#line.34"
+    }
+  ],
+  "database_specific": {
+    "category": "agent-framework",
+    "source_published": "2026-11-17T22:12:19Z"
+  }
+}

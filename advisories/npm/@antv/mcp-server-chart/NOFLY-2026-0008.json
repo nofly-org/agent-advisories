@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.6.0",
+  "id": "NOFLY-2026-0008",
+  "modified": "2026-12-12T16:26:19Z",
+  "published": "2026-12-12T16:26:19Z",
+  "aliases": [
+    "GHSA-qgmj-c898-99rq",
+    "MAL-2026-4069"
+  ],
+  "summary": "Hijacked releases of @antv/mcp-server-chart run a credential-stealing preinstall script",
+  "details": "@antv/mcp-server-chart 0.10.10 and 0.11.10 were published from the compromised npm account \"atool\" on 2026-05-19, in the Mini Shai-Hulud campaign that hit 314 npm packages. Each malicious version adds a preinstall hook that runs an obfuscated Bun script, which steals cloud, GitHub, npm and SSH credentials and sends them out through the GitHub API. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@antv/mcp-server-chart",
+        "purl": "pkg:npm/%40antv/mcp-server-chart"
+      },
+      "versions": [
+        "0.10.10",
+        "0.11.10"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/advisories/GHSA-qgmj-c898-99rq"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://osv.dev/vulnerability/MAL-2026-4069"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://safedep.io/mini-shai-hulud-strikes-again-314-npm-packages-compromised/"
+    },
+    {
+      "type": "ARTICLE",
+      "url": "https://socket.dev/blog/antv-packages-compromised"
+    },
+    {
+      "type": "ARTICLE",
+      "url": "https://opensourcemalware.com/blog/teampcp-compromises-npm-maintainer-with-over-540-packages"
+    }
+  ],
+  "database_specific": {
+    "category": "mcp-server",
+    "source_published": "2026-05-19T00:00:00Z"
+  }
+}

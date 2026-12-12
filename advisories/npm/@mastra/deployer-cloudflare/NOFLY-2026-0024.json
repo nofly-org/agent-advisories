@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.6.0",
+  "id": "NOFLY-2026-0024",
+  "modified": "2026-12-12T16:26:19Z",
+  "published": "2026-12-12T16:26:19Z",
+  "aliases": [
+    "GHSA-c93p-x3xh-cgpj",
+    "MAL-2026-6016"
+  ],
+  "summary": "@mastra/deployer-cloudflare 1.1.44 is a hijacked release from the Mastra npm compromise",
+  "details": "@mastra/deployer-cloudflare 1.1.44 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@mastra/deployer-cloudflare",
+        "purl": "pkg:npm/%40mastra/deployer-cloudflare"
+      },
+      "versions": [
+        "1.1.44"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/advisories/GHSA-c93p-x3xh-cgpj"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://osv.dev/vulnerability/MAL-2026-6016"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://github.com/mastra-ai/mastra/issues/18047"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@mastra/deployer-cloudflare/v/1.1.44"
+    }
+  ],
+  "database_specific": {
+    "category": "agent-framework",
+    "source_published": "2026-06-17T04:58:28Z"
+  }
+}

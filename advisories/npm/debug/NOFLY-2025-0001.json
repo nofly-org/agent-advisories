@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.6.0",
+  "id": "NOFLY-2025-0001",
+  "modified": "2026-12-12T16:26:19Z",
+  "published": "2026-12-12T16:26:19Z",
+  "aliases": [
+    "CVE-2025-59144",
+    "GHSA-4x49-vf9v-38px",
+    "MAL-2025-46974"
+  ],
+  "summary": "debug 4.4.2 is a hijacked release that redirects cryptocurrency transactions",
+  "details": "debug 4.4.2 was published on 2025-09-08 from a phished maintainer account, together with hijacked releases of chalk and other widely used packages. The added code hooks wallet calls and network requests in browser bundles and redirects cryptocurrency transactions to attacker addresses. The next release, 4.4.3, is clean.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "debug",
+        "purl": "pkg:npm/debug"
+      },
+      "versions": [
+        "4.4.2"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://osv.dev/vulnerability/MAL-2025-46974"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://osv.dev/vulnerability/CVE-2025-59144"
+    },
+    {
+      "type": "ARTICLE",
+      "url": "https://www.aikido.dev/blog/npm-debug-and-chalk-packages-compromised"
+    },
+    {
+      "type": "ARTICLE",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-hijack-npm-packages-with-2-billion-weekly-downloads-in-supply-chain-attack/"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/debug-js/debug/security/advisories/GHSA-4x49-vf9v-38px"
+    }
+  ],
+  "database_specific": {
+    "category": "skill-dependency",
+    "source_published": "2025-09-08T14:26:51Z"
+  }
+}

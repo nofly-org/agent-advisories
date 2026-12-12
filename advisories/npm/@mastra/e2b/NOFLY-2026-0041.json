@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.6.0",
+  "id": "NOFLY-2026-0041",
+  "modified": "2026-12-12T16:26:19Z",
+  "published": "2026-12-12T16:26:19Z",
+  "aliases": [
+    "GHSA-jg9x-69gr-j4hh",
+    "MAL-2026-6021"
+  ],
+  "summary": "@mastra/e2b 0.3.4 is a hijacked release from the Mastra npm compromise",
+  "details": "@mastra/e2b 0.3.4 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@mastra/e2b",
+        "purl": "pkg:npm/%40mastra/e2b"
+      },
+      "versions": [
+        "0.3.4"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/advisories/GHSA-jg9x-69gr-j4hh"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://osv.dev/vulnerability/MAL-2026-6021"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://github.com/mastra-ai/mastra/issues/18047"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@mastra/e2b/v/0.3.4"
+    }
+  ],
+  "database_specific": {
+    "category": "agent-framework",
+    "source_published": "2026-06-17T05:06:39Z"
+  }
+}

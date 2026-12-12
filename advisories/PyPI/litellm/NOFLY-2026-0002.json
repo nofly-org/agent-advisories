@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.6.0",
+  "id": "NOFLY-2026-0002",
+  "modified": "2026-12-12T16:26:19Z",
+  "published": "2026-12-12T16:26:19Z",
+  "aliases": [
+    "MAL-2026-2144",
+    "PYSEC-2026-2"
+  ],
+  "related": [
+    "GHSA-5mg7-485q-xm76"
+  ],
+  "summary": "Hijacked litellm releases on PyPI steal credentials",
+  "details": "litellm 1.82.7 and 1.82.8 (March 2026) and 1.107.0 (2026-10-21) were uploaded to PyPI with credential-stealing code that is not in the upstream source. 1.82.8 and 1.107.0 add a .pth file, so the payload runs at every Python start without importing litellm; 1.107.0 also adds a remote code execution backdoor. Rotate every credential that environments with these versions could read.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "litellm",
+        "purl": "pkg:pypi/litellm"
+      },
+      "versions": [
+        "1.82.7",
+        "1.82.8",
+        "1.107.0"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/advisories/GHSA-5mg7-485q-xm76"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://osv.dev/vulnerability/MAL-2026-2144"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://osv.dev/vulnerability/PYSEC-2026-2"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://github.com/BerriAI/litellm/issues/24518"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://github.com/BerriAI/litellm/issues/24512"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://github.com/BerriAI/litellm/issues/47826"
+    },
+    {
+      "type": "ARTICLE",
+      "url": "https://www.wiz.io/blog/threes-a-crowd-teampcp-trojanizes-litellm-in-continuation-of-campaign"
+    },
+    {
+      "type": "ARTICLE",
+      "url": "https://futuresearch.ai/blog/litellm-pypi-supply-chain-attack/"
+    }
+  ],
+  "database_specific": {
+    "category": "agent-framework",
+    "source_published": "2026-03-24T11:15:14Z"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.6.0",
+  "id": "NOFLY-2026-0038",
+  "modified": "2026-12-12T16:26:19Z",
+  "published": "2026-12-12T16:26:19Z",
+  "aliases": [
+    "GHSA-5w62-p653-57mf",
+    "MAL-2026-6027"
+  ],
+  "summary": "@mastra/mcp-registry-registry 1.0.2 is a hijacked release from the Mastra npm compromise",
+  "details": "@mastra/mcp-registry-registry 1.0.2 was published on 2026-06-17 from a compromised Mastra maintainer npm account, outside the project's normal CI releases. The malicious @mastra releases from that window add a dependency on easy-day-js, a dayjs typosquat whose postinstall script downloads and starts a second-stage payload in the background and then deletes itself. Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@mastra/mcp-registry-registry",
+        "purl": "pkg:npm/%40mastra/mcp-registry-registry"
+      },
+      "versions": [
+        "1.0.2"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/advisories/GHSA-5w62-p653-57mf"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://osv.dev/vulnerability/MAL-2026-6027"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://github.com/mastra-ai/mastra/issues/18047"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@mastra/mcp-registry-registry/v/1.0.2"
+    }
+  ],
+  "database_specific": {
+    "category": "mcp-server",
+    "source_published": "2026-06-17T05:06:28Z"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.6.0",
+  "id": "NOFLY-2026-0003",
+  "modified": "2026-12-12T16:26:19Z",
+  "published": "2026-12-12T16:26:19Z",
+  "aliases": [
+    "GHSA-fw8c-xr5c-95f9",
+    "MAL-2026-2307"
+  ],
+  "summary": "Hijacked releases of axios drop a remote access trojan",
+  "details": "axios 0.30.4 and 1.14.1 were published without authorization on 2026-03-31 and drop a remote access trojan that contacts sfrclak.com (142.11.206.73). Treat any machine or CI runner that installed it as compromised, and rotate its credentials from a clean machine.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "axios",
+        "purl": "pkg:npm/axios"
+      },
+      "versions": [
+        "0.30.4",
+        "1.14.1"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/advisories/GHSA-fw8c-xr5c-95f9"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://osv.dev/vulnerability/MAL-2026-2307"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://github.com/axios/axios/issues/10604"
+    },
+    {
+      "type": "ARTICLE",
+      "url": "https://www.stepsecurity.io/blog/axios-compromised-on-npm-malicious-versions-drop-remote-access-trojan"
+    }
+  ],
+  "database_specific": {
+    "category": "skill-dependency",
+    "source_published": "2026-03-31T03:15:49Z"
+  }
+}
