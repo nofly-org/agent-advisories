@@ -10,12 +10,17 @@ Every version listed here comes from an upstream advisory. Nothing is listed wit
 
 ## Advisories
 
-71 advisories: 15 mcp-server, 4 skill-dependency, 52 agent-framework.
+76 advisories: 20 mcp-server, 4 skill-dependency, 52 agent-framework.
 
 ### MCP servers
 
 | Package | Ecosystem | Malicious versions | Reported | Upstream | ID |
 |---|---|---|---|---|---|
+| `@reachdog/mcp` | npm | 0.1.1 | 2026-12-16 | [MAL-2026-21947](https://osv.dev/vulnerability/MAL-2026-21947) [GHSA-26w2-f4rr-5w8m](https://github.com/advisories/GHSA-26w2-f4rr-5w8m) | [NOFLY-2026-0063](advisories/npm/@reachdog/mcp/NOFLY-2026-0063.json) |
+| `gate-local-mcp` | npm | all versions | 2026-12-14 | [MAL-2026-21078](https://osv.dev/vulnerability/MAL-2026-21078) [GHSA-6pcj-3qhj-gqqh](https://github.com/advisories/GHSA-6pcj-3qhj-gqqh) | [NOFLY-2026-0065](advisories/npm/gate-local-mcp/NOFLY-2026-0065.json) |
+| `netvein-mcp` | npm | all versions | 2026-12-14 | [MAL-2026-21848](https://osv.dev/vulnerability/MAL-2026-21848) [GHSA-jh3m-4r5c-c4p8](https://github.com/advisories/GHSA-jh3m-4r5c-c4p8) | [NOFLY-2026-0064](advisories/npm/netvein-mcp/NOFLY-2026-0064.json) |
+| `@zebbern/hacktricks-mcp` | npm | 0.3.0, 0.3.2, 0.3.4, 0.3.6, 0.3.8, 0.3.9 | 2026-12-12 | [MAL-2026-21794](https://osv.dev/vulnerability/MAL-2026-21794) [GHSA-pwmf-wpm2-3jgm](https://github.com/advisories/GHSA-pwmf-wpm2-3jgm) | [NOFLY-2026-0066](advisories/npm/@zebbern/hacktricks-mcp/NOFLY-2026-0066.json) |
+| `zotero-mcp-server` | PyPI | 0.18.1 | 2026-12-11 | [MAL-2026-21771](https://osv.dev/vulnerability/MAL-2026-21771) [GHSA-997x-r2vh-w8r5](https://github.com/advisories/GHSA-997x-r2vh-w8r5) | [NOFLY-2026-0067](advisories/PyPI/zotero-mcp-server/NOFLY-2026-0067.json) |
 | `@guicai777/mcp-doctor` | npm | all versions | 2026-11-20 | [MAL-2026-20295](https://osv.dev/vulnerability/MAL-2026-20295) [GHSA-h82f-cjm4-g22r](https://github.com/advisories/GHSA-h82f-cjm4-g22r) | [NOFLY-2026-0062](advisories/npm/@guicai777/mcp-doctor/NOFLY-2026-0062.json) |
 | `@mastra/mcp-registry-registry` | npm | 1.0.2 | 2026-06-17 | [MAL-2026-6027](https://osv.dev/vulnerability/MAL-2026-6027) [GHSA-5w62-p653-57mf](https://github.com/advisories/GHSA-5w62-p653-57mf) | [NOFLY-2026-0038](advisories/npm/@mastra/mcp-registry-registry/NOFLY-2026-0038.json) |
 | `@mastra/mcp-docs-server` | npm | 1.1.47 | 2026-06-17 | [MAL-2026-5956](https://osv.dev/vulnerability/MAL-2026-5956) [GHSA-wxp6-9hmr-928g](https://github.com/advisories/GHSA-wxp6-9hmr-928g) | [NOFLY-2026-0016](advisories/npm/@mastra/mcp-docs-server/NOFLY-2026-0016.json) |
@@ -120,6 +125,8 @@ The upstream ids are in `aliases`, so OSV.dev and the scanners built on it flag 
 
 If a listed version ran on a machine, treat that machine's credentials as exposed. Rotate them from a clean machine, remove the package, and pin a clean version in the agent config, for example `npx -y package@1.2.3` or `uvx package@1.2.3`.
 
+To check a repo's agent configs, run `npx @nofly/agent check`. It looks up every MCP server they start on OSV.dev, which carries the upstream records listed here, and on the npm and PyPI registries.
+
 ## Categories
 
 - `mcp-server`: MCP servers and the tools that install them.
@@ -145,4 +152,4 @@ To report a package without writing the file, open an issue with the source link
 
 ## License
 
-[CC BY 4.0](LICENSE). Maintained by [NoFly](https://nofly.ai).
+[CC BY 4.0](LICENSE). Maintained by [NoFly](https://www.nofly.ai/?utm_source=github&utm_medium=readme&utm_campaign=agent-advisories&utm_content=footer).
