@@ -120,6 +120,8 @@ The upstream ids are in `aliases`, so OSV.dev and the scanners built on it flag 
 
 If a listed version ran on a machine, treat that machine's credentials as exposed. Rotate them from a clean machine, remove the package, and pin a clean version in the agent config, for example `npx -y package@1.2.3` or `uvx package@1.2.3`.
 
+To check a repo's agent configs, run `npx @nofly/agent check`. It looks up every MCP server they start on OSV.dev, which carries the upstream records listed here, and on the npm and PyPI registries.
+
 ## Categories
 
 - `mcp-server`: MCP servers and the tools that install them.
@@ -145,4 +147,4 @@ To report a package without writing the file, open an issue with the source link
 
 ## License
 
-[CC BY 4.0](LICENSE). Maintained by [NoFly](https://nofly.ai).
+[CC BY 4.0](LICENSE). Maintained by [NoFly](https://www.nofly.ai/?utm_source=github&utm_medium=readme&utm_campaign=agent-advisories&utm_content=footer).
