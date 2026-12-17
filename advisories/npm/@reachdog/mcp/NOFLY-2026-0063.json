@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.6.0",
+  "id": "NOFLY-2026-0063",
+  "modified": "2026-12-17T16:41:50Z",
+  "published": "2026-12-17T16:41:50Z",
+  "aliases": [
+    "GHSA-26w2-f4rr-5w8m"
+  ],
+  "summary": "@reachdog/mcp 0.1.1 is malware",
+  "details": "GitHub's advisory database lists @reachdog/mcp 0.1.1 as malware (GHSA-26w2-f4rr-5w8m, published 2026-12-16). The package is an MCP server for the Reach Dog API. npm no longer serves 0.1.1; the latest version it serves is 0.1.0, which the advisory does not list.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@reachdog/mcp",
+        "purl": "pkg:npm/%40reachdog/mcp"
+      },
+      "versions": [
+        "0.1.1"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/advisories/GHSA-26w2-f4rr-5w8m"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@reachdog/mcp"
+    }
+  ],
+  "database_specific": {
+    "category": "mcp-server",
+    "source_published": "2026-12-16"
+  }
+}

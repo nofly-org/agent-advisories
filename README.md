@@ -10,12 +10,17 @@ Every version listed here comes from an upstream advisory. Nothing is listed wit
 
 ## Advisories
 
-71 advisories: 15 mcp-server, 4 skill-dependency, 52 agent-framework.
+76 advisories: 20 mcp-server, 4 skill-dependency, 52 agent-framework.
 
 ### MCP servers
 
 | Package | Ecosystem | Malicious versions | Reported | Upstream | ID |
 |---|---|---|---|---|---|
+| `@reachdog/mcp` | npm | 0.1.1 | 2026-12-16 | [GHSA-26w2-f4rr-5w8m](https://github.com/advisories/GHSA-26w2-f4rr-5w8m) | [NOFLY-2026-0063](advisories/npm/@reachdog/mcp/NOFLY-2026-0063.json) |
+| `gate-local-mcp` | npm | all versions | 2026-12-14 | [GHSA-6pcj-3qhj-gqqh](https://github.com/advisories/GHSA-6pcj-3qhj-gqqh) | [NOFLY-2026-0065](advisories/npm/gate-local-mcp/NOFLY-2026-0065.json) |
+| `netvein-mcp` | npm | all versions | 2026-12-14 | [GHSA-jh3m-4r5c-c4p8](https://github.com/advisories/GHSA-jh3m-4r5c-c4p8) | [NOFLY-2026-0064](advisories/npm/netvein-mcp/NOFLY-2026-0064.json) |
+| `@zebbern/hacktricks-mcp` | npm | 0.3.2, 0.3.6 | 2026-12-12 | [GHSA-pwmf-wpm2-3jgm](https://github.com/advisories/GHSA-pwmf-wpm2-3jgm) | [NOFLY-2026-0066](advisories/npm/@zebbern/hacktricks-mcp/NOFLY-2026-0066.json) |
+| `zotero-mcp-server` | PyPI | 0.18.1 | 2026-12-11 | [GHSA-997x-r2vh-w8r5](https://github.com/advisories/GHSA-997x-r2vh-w8r5) | [NOFLY-2026-0067](advisories/PyPI/zotero-mcp-server/NOFLY-2026-0067.json) |
 | `@guicai777/mcp-doctor` | npm | all versions | 2026-11-20 | [MAL-2026-20295](https://osv.dev/vulnerability/MAL-2026-20295) [GHSA-h82f-cjm4-g22r](https://github.com/advisories/GHSA-h82f-cjm4-g22r) | [NOFLY-2026-0062](advisories/npm/@guicai777/mcp-doctor/NOFLY-2026-0062.json) |
 | `@mastra/mcp-registry-registry` | npm | 1.0.2 | 2026-06-17 | [MAL-2026-6027](https://osv.dev/vulnerability/MAL-2026-6027) [GHSA-5w62-p653-57mf](https://github.com/advisories/GHSA-5w62-p653-57mf) | [NOFLY-2026-0038](advisories/npm/@mastra/mcp-registry-registry/NOFLY-2026-0038.json) |
 | `@mastra/mcp-docs-server` | npm | 1.1.47 | 2026-06-17 | [MAL-2026-5956](https://osv.dev/vulnerability/MAL-2026-5956) [GHSA-wxp6-9hmr-928g](https://github.com/advisories/GHSA-wxp6-9hmr-928g) | [NOFLY-2026-0016](advisories/npm/@mastra/mcp-docs-server/NOFLY-2026-0016.json) |

@@ -1,6 +1,206 @@
 [
   {
     "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0063",
+    "modified": "2026-12-17T16:41:50Z",
+    "published": "2026-12-17T16:41:50Z",
+    "aliases": [
+      "GHSA-26w2-f4rr-5w8m"
+    ],
+    "summary": "@reachdog/mcp 0.1.1 is malware",
+    "details": "GitHub's advisory database lists @reachdog/mcp 0.1.1 as malware (GHSA-26w2-f4rr-5w8m, published 2026-12-16). The package is an MCP server for the Reach Dog API. npm no longer serves 0.1.1; the latest version it serves is 0.1.0, which the advisory does not list.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@reachdog/mcp",
+          "purl": "pkg:npm/%40reachdog/mcp"
+        },
+        "versions": [
+          "0.1.1"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-26w2-f4rr-5w8m"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@reachdog/mcp"
+      }
+    ],
+    "database_specific": {
+      "category": "mcp-server",
+      "source_published": "2026-12-16"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0065",
+    "modified": "2026-12-17T16:41:50Z",
+    "published": "2026-12-17T16:41:50Z",
+    "aliases": [
+      "GHSA-6pcj-3qhj-gqqh"
+    ],
+    "summary": "gate-local-mcp is malware in every version",
+    "details": "GitHub's advisory database lists every version of gate-local-mcp as malware (GHSA-6pcj-3qhj-gqqh, published 2026-12-14). npm has replaced the package with a security placeholder.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "gate-local-mcp",
+          "purl": "pkg:npm/gate-local-mcp"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-6pcj-3qhj-gqqh"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/gate-local-mcp"
+      }
+    ],
+    "database_specific": {
+      "category": "mcp-server",
+      "source_published": "2026-12-14"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0064",
+    "modified": "2026-12-17T16:41:50Z",
+    "published": "2026-12-17T16:41:50Z",
+    "aliases": [
+      "GHSA-jh3m-4r5c-c4p8"
+    ],
+    "summary": "netvein-mcp is malware in every version",
+    "details": "GitHub's advisory database lists every version of netvein-mcp as malware (GHSA-jh3m-4r5c-c4p8, published 2026-12-14). npm has replaced the package with a security placeholder.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "netvein-mcp",
+          "purl": "pkg:npm/netvein-mcp"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-jh3m-4r5c-c4p8"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/netvein-mcp"
+      }
+    ],
+    "database_specific": {
+      "category": "mcp-server",
+      "source_published": "2026-12-14"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0066",
+    "modified": "2026-12-17T16:41:50Z",
+    "published": "2026-12-17T16:41:50Z",
+    "aliases": [
+      "GHSA-pwmf-wpm2-3jgm"
+    ],
+    "summary": "@zebbern/hacktricks-mcp 0.3.2 and 0.3.6 are malware",
+    "details": "GitHub's advisory database lists versions 0.3.2 and 0.3.6 of @zebbern/hacktricks-mcp, an MCP server for searching the HackTricks wiki, as malware (GHSA-pwmf-wpm2-3jgm, published 2026-12-12). npm no longer serves either version. The advisory lists no other versions.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "@zebbern/hacktricks-mcp",
+          "purl": "pkg:npm/%40zebbern/hacktricks-mcp"
+        },
+        "versions": [
+          "0.3.2",
+          "0.3.6"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-pwmf-wpm2-3jgm"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://www.npmjs.com/package/@zebbern/hacktricks-mcp"
+      }
+    ],
+    "database_specific": {
+      "category": "mcp-server",
+      "source_published": "2026-12-12"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
+    "id": "NOFLY-2026-0067",
+    "modified": "2026-12-17T16:41:50Z",
+    "published": "2026-12-17T16:41:50Z",
+    "aliases": [
+      "GHSA-997x-r2vh-w8r5"
+    ],
+    "summary": "zotero-mcp-server 0.18.1 on PyPI contained malicious code",
+    "details": "GitHub's advisory database lists zotero-mcp-server 0.18.1 on PyPI as malicious code (GHSA-997x-r2vh-w8r5, published 2026-12-11). PyPI no longer serves 0.18.1; the latest release is 0.18.0, which the advisory does not list.",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "PyPI",
+          "name": "zotero-mcp-server",
+          "purl": "pkg:pypi/zotero-mcp-server"
+        },
+        "versions": [
+          "0.18.1"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-997x-r2vh-w8r5"
+      },
+      {
+        "type": "PACKAGE",
+        "url": "https://pypi.org/project/zotero-mcp-server/"
+      }
+    ],
+    "database_specific": {
+      "category": "mcp-server",
+      "source_published": "2026-12-11"
+    }
+  },
+  {
+    "schema_version": "1.6.0",
     "id": "NOFLY-2026-0062",
     "modified": "2026-12-12T16:26:19Z",
     "published": "2026-12-12T16:26:19Z",

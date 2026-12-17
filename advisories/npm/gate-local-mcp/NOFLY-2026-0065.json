@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.6.0",
+  "id": "NOFLY-2026-0065",
+  "modified": "2026-12-17T16:41:50Z",
+  "published": "2026-12-17T16:41:50Z",
+  "aliases": [
+    "GHSA-6pcj-3qhj-gqqh"
+  ],
+  "summary": "gate-local-mcp is malware in every version",
+  "details": "GitHub's advisory database lists every version of gate-local-mcp as malware (GHSA-6pcj-3qhj-gqqh, published 2026-12-14). npm has replaced the package with a security placeholder.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "gate-local-mcp",
+        "purl": "pkg:npm/gate-local-mcp"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/advisories/GHSA-6pcj-3qhj-gqqh"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/gate-local-mcp"
+    }
+  ],
+  "database_specific": {
+    "category": "mcp-server",
+    "source_published": "2026-12-14"
+  }
+}

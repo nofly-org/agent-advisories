@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.6.0",
+  "id": "NOFLY-2026-0066",
+  "modified": "2026-12-17T16:41:50Z",
+  "published": "2026-12-17T16:41:50Z",
+  "aliases": [
+    "GHSA-pwmf-wpm2-3jgm"
+  ],
+  "summary": "@zebbern/hacktricks-mcp 0.3.2 and 0.3.6 are malware",
+  "details": "GitHub's advisory database lists versions 0.3.2 and 0.3.6 of @zebbern/hacktricks-mcp, an MCP server for searching the HackTricks wiki, as malware (GHSA-pwmf-wpm2-3jgm, published 2026-12-12). npm no longer serves either version. The advisory lists no other versions.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@zebbern/hacktricks-mcp",
+        "purl": "pkg:npm/%40zebbern/hacktricks-mcp"
+      },
+      "versions": [
+        "0.3.2",
+        "0.3.6"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/advisories/GHSA-pwmf-wpm2-3jgm"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@zebbern/hacktricks-mcp"
+    }
+  ],
+  "database_specific": {
+    "category": "mcp-server",
+    "source_published": "2026-12-12"
+  }
+}
