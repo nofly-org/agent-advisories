@@ -1,10 +1,11 @@
 {
   "schema_version": "1.6.0",
   "id": "NOFLY-2026-0064",
-  "modified": "2026-12-17T16:41:50Z",
+  "modified": "2026-12-17T17:55:38Z",
   "published": "2026-12-17T16:41:50Z",
   "aliases": [
-    "GHSA-jh3m-4r5c-c4p8"
+    "GHSA-jh3m-4r5c-c4p8",
+    "MAL-2026-21848"
   ],
   "summary": "netvein-mcp is malware in every version",
   "details": "GitHub's advisory database lists every version of netvein-mcp as malware (GHSA-jh3m-4r5c-c4p8, published 2026-12-14). npm has replaced the package with a security placeholder.",
@@ -31,6 +32,10 @@
     {
       "type": "ADVISORY",
       "url": "https://github.com/advisories/GHSA-jh3m-4r5c-c4p8"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://osv.dev/vulnerability/MAL-2026-21848"
     },
     {
       "type": "PACKAGE",

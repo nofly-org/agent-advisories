@@ -1,10 +1,11 @@
 {
   "schema_version": "1.6.0",
   "id": "NOFLY-2026-0067",
-  "modified": "2026-12-17T16:41:50Z",
+  "modified": "2026-12-17T17:55:38Z",
   "published": "2026-12-17T16:41:50Z",
   "aliases": [
-    "GHSA-997x-r2vh-w8r5"
+    "GHSA-997x-r2vh-w8r5",
+    "MAL-2026-21771"
   ],
   "summary": "zotero-mcp-server 0.18.1 on PyPI contained malicious code",
   "details": "GitHub's advisory database lists zotero-mcp-server 0.18.1 on PyPI as malicious code (GHSA-997x-r2vh-w8r5, published 2026-12-11). PyPI no longer serves 0.18.1; the latest release is 0.18.0, which the advisory does not list.",
@@ -24,6 +25,10 @@
     {
       "type": "ADVISORY",
       "url": "https://github.com/advisories/GHSA-997x-r2vh-w8r5"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://osv.dev/vulnerability/MAL-2026-21771"
     },
     {
       "type": "PACKAGE",

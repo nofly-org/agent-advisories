@@ -1,13 +1,14 @@
 {
   "schema_version": "1.6.0",
   "id": "NOFLY-2026-0066",
-  "modified": "2026-12-17T16:41:50Z",
+  "modified": "2026-12-17T17:55:38Z",
   "published": "2026-12-17T16:41:50Z",
   "aliases": [
-    "GHSA-pwmf-wpm2-3jgm"
+    "GHSA-pwmf-wpm2-3jgm",
+    "MAL-2026-21794"
   ],
-  "summary": "@zebbern/hacktricks-mcp 0.3.2 and 0.3.6 are malware",
-  "details": "GitHub's advisory database lists versions 0.3.2 and 0.3.6 of @zebbern/hacktricks-mcp, an MCP server for searching the HackTricks wiki, as malware (GHSA-pwmf-wpm2-3jgm, published 2026-12-12). npm no longer serves either version. The advisory lists no other versions.",
+  "summary": "Six 0.3.x releases of @zebbern/hacktricks-mcp are malware",
+  "details": "GitHub's advisory database lists versions 0.3.0, 0.3.2, 0.3.4, 0.3.6, 0.3.8 and 0.3.9 of @zebbern/hacktricks-mcp, an MCP server for searching the HackTricks wiki, as malware (GHSA-pwmf-wpm2-3jgm, published 2026-12-12 with 0.3.2 and extended to all six by 2026-12-14). All six were published to npm on 2026-11-28, between the clean releases 0.3.1, 0.3.3, 0.3.5, 0.3.7 and 0.3.10. npm no longer serves any of the six. The official MCP Registry lists only the clean releases.",
   "affected": [
     {
       "package": {
@@ -16,8 +17,12 @@
         "purl": "pkg:npm/%40zebbern/hacktricks-mcp"
       },
       "versions": [
+        "0.3.0",
         "0.3.2",
-        "0.3.6"
+        "0.3.4",
+        "0.3.6",
+        "0.3.8",
+        "0.3.9"
       ]
     }
   ],
@@ -25,6 +30,10 @@
     {
       "type": "ADVISORY",
       "url": "https://github.com/advisories/GHSA-pwmf-wpm2-3jgm"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://osv.dev/vulnerability/MAL-2026-21794"
     },
     {
       "type": "PACKAGE",
